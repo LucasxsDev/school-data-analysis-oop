@@ -11,9 +11,20 @@ def apresentar_sistema():
     painel = Panel(conteudo, 
                    title='[white] - SISTEMA ESCOLAR - [/]',
                    subtitle='- Escolha uma das opções -',
-                   style='purple')
+                   style='purple',
+                   width=50)
     return painel
 print(apresentar_sistema())
 
 def apresentar_listagem():
-    pass
+    tabela = Table(title=' ~~~~ [white]LISTAGEM DE ALUNOS[/] ~~~~ ',
+                   width=70,
+                   style='purple'
+                   )
+    tabela.add_column('ID', justify='left')
+    tabela.add_column('Nome', justify='left')
+    tabela.add_column('Nascimento', justify='left')
+    tabela.add_column('Curso', justify='left')
+    tabela.add_column('CR', justify='center')
+    return tabela
+print(apresentar_listagem())
