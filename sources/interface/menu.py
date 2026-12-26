@@ -1,6 +1,21 @@
+#-----------------------------------------------------------------------------------------------------#
+from classes import Sistema 
 from rich import print
 from rich.panel import Panel
 from rich.table import Table
+
+
+#imports----------------------------------------------------------------------------------------------#
+
+#-----------------------------------------------------------------------------------------------------#
+#var--------------------------------------------------------------------------------------------------#
+
+#-----------------------------------------------------------------------------------------------------#
+sistema = Sistema()
+#objects----------------------------------------------------------------------------------------------#
+
+#-----------------------------------------------------------------------------------------------------#
+
 def apresentar_sistema():
     conteudo = '[green]1[/] - [white]Cadastrar novo aluno :memo:[/] '
     conteudo += '\n[green]2[/] - [white]Listar alunos :clipboard:[/] '
@@ -14,7 +29,7 @@ def apresentar_sistema():
                    style='purple',
                    width=50)
     return painel
-print(apresentar_sistema())
+
 
 def apresentar_listagem():
     tabela = Table(title=' ~~~~ [white]LISTAGEM DE ALUNOS[/] ~~~~ ',
@@ -25,6 +40,7 @@ def apresentar_listagem():
     tabela.add_column('Nome', justify='left')
     tabela.add_column('Nascimento', justify='left')
     tabela.add_column('Curso', justify='left')
-    tabela.add_column('CR', justify='center')
+    tabela.add_column('CR', justify='center')  
+    for aluno in sistema.alunos:
+        tabela.add_row(str(aluno.id), aluno.nome, str(aluno.idade), aluno.curso, str(aluno.cr))  
     return tabela
-print(apresentar_listagem())

@@ -1,23 +1,44 @@
+#-----------------------------------------------------------------------------------------------------#
+from classes import Aluno
+#imports----------------------------------------------------------------------------------------------#
+
+#-----------------------------------------------------------------------------------------------------#
+#var--------------------------------------------------------------------------------------------------#
+
+#-----------------------------------------------------------------------------------------------------#
+#objects----------------------------------------------------------------------------------------------#
+
+#-----------------------------------------------------------------------------------------------------#
 class Sistema:
     def __init__(self):
-        self.alunos = []
-        
+        self.alunos = [
+            Aluno(1, 'Ana Souza', 2003, 'Engenharia de Software', 8.7),
+            Aluno(2, 'Bruno Lima', 2001, 'Ciência da Computação', 7.2),
+            Aluno(3, 'Carla Mendes', 2004, 'Análise de Sistemas', 9.1),
+            ] 
+
+
     def adicionar_alunos(self, id, nome, ano, curso, cr):
-        self.id = id
-        self.nome = nome
-        self.nascimento = ano
-        self.curso = curso
-        self.cr = cr
-        self.alunos.append([self.id, self.nome, self.nascimento, self.curso, self.cr])
-        return None
-        
+        self.alunos.append(Aluno(id, nome, ano, curso, cr))
+
+
     def excluir_aluno(self, nome):
-        c = 0
-        for v in self.alunos:
-            if nome.lower().strip() == self.alunos.lower().strip():
-                self.alunos[c] = ''
-        c + 1
-        return None
+        for aluno in self.alunos:
+            if nome.lower().strip() == aluno.nome.lower().strip():
+                self.alunos.remove(aluno)
+
+    
+    def atualizar_cr(self, nome, cr):
+        for aluno in self.alunos:
+            if nome.lower().strip() == aluno.nome.lower().strip():
+                aluno.cr = cr
+
+    
+    def buscar_aluno(self, nome):
+        for aluno in self.alunos:
+            if nome.lower().strip() == aluno.nome.lower().strip():
+                return aluno
+
     
     
     
