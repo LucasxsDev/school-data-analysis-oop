@@ -17,6 +17,7 @@ sistema = Sistema()
 #-----------------------------------------------------------------------------------------------------#
 
 def apresentar_sistema():
+    """Interface pública do sistema."""
     conteudo = '[green]1[/] - [white]Cadastrar novo aluno :memo:[/] '
     conteudo += '\n[green]2[/] - [white]Listar alunos :clipboard:[/] '
     conteudo += '\n[green]3[/] - [white]Buscar aluno por nome :magnifying_glass_tilted_left:[/] '
@@ -28,10 +29,11 @@ def apresentar_sistema():
                    subtitle='- Escolha uma das opções -',
                    style='purple',
                    width=50)
-    return painel
+    print(painel)
 
 
 def apresentar_listagem():
+    """Tabela com os alunos listados."""
     tabela = Table(title=' ~~~~ [white]LISTAGEM DE ALUNOS[/] ~~~~ ',
                    width=70,
                    style='purple'
@@ -41,6 +43,7 @@ def apresentar_listagem():
     tabela.add_column('Nascimento', justify='left')
     tabela.add_column('Curso', justify='left')
     tabela.add_column('CR', justify='center')  
+    #preenchimento das colunas com os atribútos de cada objeto aluno.
     for aluno in sistema.alunos:
-        tabela.add_row(str(aluno.id), aluno.nome, str(aluno.idade), aluno.curso, str(aluno.cr))  
-    return tabela
+        tabela.add_row(str(aluno.id), aluno.nome, str(aluno.nascimento), aluno.curso, str(aluno.cr))  
+    print(tabela)

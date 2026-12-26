@@ -1,1 +1,1 @@
-from .linhas import tracos
+from .linhas import tracos, espaco
