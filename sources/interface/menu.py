@@ -1,17 +1,17 @@
 #-----------------------------------------------------------------------------------------------------#
 from classes import Sistema 
-from rich import print
+from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-
-
 #imports----------------------------------------------------------------------------------------------#
 
 #-----------------------------------------------------------------------------------------------------#
+
 #var--------------------------------------------------------------------------------------------------#
 
 #-----------------------------------------------------------------------------------------------------#
 sistema = Sistema()
+console = Console()
 #objects----------------------------------------------------------------------------------------------#
 
 #-----------------------------------------------------------------------------------------------------#
@@ -29,7 +29,7 @@ def apresentar_sistema():
                    subtitle='- Escolha uma das opções -',
                    style='purple',
                    width=50)
-    print(painel)
+    console.print(painel)
 
 
 def apresentar_listagem():
@@ -45,5 +45,12 @@ def apresentar_listagem():
     tabela.add_column('CR', justify='center')  
     #preenchimento das colunas com os atribútos de cada objeto aluno.
     for aluno in sistema.alunos:
-        tabela.add_row(str(aluno.id), aluno.nome, str(aluno.nascimento), aluno.curso, str(aluno.cr))  
-    print(tabela)
+        nota = aluno.cr
+        if nota < 5:
+            nota = f'[red]{aluno.cr}[/]'
+        elif nota >= 5 and nota < 7:
+            nota = f'[yellow]{aluno.cr}[/]'
+        else:
+            nota = f'[green]{aluno.cr}[/]'
+        tabela.add_row(str(aluno.id), aluno.nome, str(aluno.nascimento), aluno.curso, nota)  
+    console.print(tabela)
