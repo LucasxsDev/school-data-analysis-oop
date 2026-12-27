@@ -1,26 +1,33 @@
-#-----------------------------------------------------------------------------------------------------#
+"""Dados de um aluno e a impressão desses dados no terminal."""
+
 from rich.console import Console
-#imports----------------------------------------------------------------------------------------------#
 
-#-----------------------------------------------------------------------------------------------------#
-
-#var--------------------------------------------------------------------------------------------------#
-
-#-----------------------------------------------------------------------------------------------------#
+# Usado por __getstate__ para imprimir o aluno com cor.
 console = Console()
-#objects----------------------------------------------------------------------------------------------#
 
-#-----------------------------------------------------------------------------------------------------#
+
 class Aluno:
-    """classe utilizada para criação de cada objeto aluno."""
+    """Representa um aluno com id, nome, ano de nascimento, curso e CR."""
+
     def __init__(self, id, nome, nascimento, curso, cr):
+        """Guarda os dados recebidos nos atributos do aluno.
+
+        Recebe o id, o nome, o ano de nascimento, o curso e o CR.
+        Não valida esses valores.
+        """
         self.id = id
         self.nome = nome
         self.nascimento = nascimento
         self.curso = curso
         self.cr = cr
-        
+
     def __getstate__(self):
+        """Imprime no terminal os dados deste aluno.
+
+        O nome __getstate__ é reservado pelo módulo pickle, que espera
+        um estado para salvar o objeto. Aqui o método só imprime.
+        Não recebe outros dados e devolve None.
+        """
         console.print(f'''
 ---------------------------------
 [purple]Aluno[/]: {self.id}
@@ -30,5 +37,3 @@ class Aluno:
 [purple]CR[/]: {self.cr}
 ---------------------------------
                       ''')
-
-    
