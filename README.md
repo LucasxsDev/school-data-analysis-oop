@@ -18,10 +18,9 @@ O menu tem seis opções:
 Regras que o programa aplica na digitação:
 
 - A opção do menu precisa ser um número de 1 a 6.
-- O id passa por dois laços. O primeiro pede um id que ainda não exista. O segundo pede um número de 0 a 1000. Um id digitado só no segundo laço não volta a ser comparado com a lista.
-- Nome e curso são recusados quando o texto inteiro é feito de dígitos. Texto vazio e texto só com espaços passam.
+- Nome e curso são recusados quando o texto inteiro é feito de dígitos, quando possui números e quando possuem espaços vazios.
 - O ano de nascimento precisa estar entre 1900 e o ano atual, os dois inclusive.
-- O CR precisa ser um número de 0 a 10, com ponto. Um valor como `8,5` interrompe a tentativa.
+- O CR precisa ser um número de 0 a 10.
 - Na busca, na atualização e na exclusão, o nome precisa existir. A comparação ignora maiúsculas, minúsculas e espaços nas pontas.
 
 Ao abrir, a lista já contém:
@@ -95,8 +94,8 @@ Durante uma pergunta, `Ctrl+C` encerra o programa e mostra a despedida. A opçã
 `Aluno` é a classe. Cada aluno cadastrado é um objeto com os próprios dados. O trecho abaixo está em `sources/classes/aluno.py`:
 
 ```python
-def __init__(self, id, nome, nascimento, curso, cr):
-    self.id = id
+def __init__(self, aluno_id, nome, nascimento, curso, cr):
+    self.id = aluno_id
     self.nome = nome
     self.nascimento = nascimento
     self.curso = curso
@@ -110,8 +109,8 @@ def __init__(self, id, nome, nascimento, curso, cr):
 Um método é uma ação da classe. `Sistema.adicionar_alunos`, em `sources/classes/sistema.py`, cria um `Aluno` e coloca esse objeto na lista:
 
 ```python
-def adicionar_alunos(self, id, nome, nascimento, curso, cr):
-    self.alunos.append(Aluno(id, nome, nascimento, curso, cr))
+def adicionar_aluno(self, aluno_id ,nome, nascimento, curso, cr):
+    self.alunos.append(Aluno(aluno_id, nome, nascimento, curso, cr))
 ```
 
 O menu em `main.py` lê o teclado e chama esse método. A classe fica responsável por guardar o aluno.
@@ -139,23 +138,14 @@ class Sistema:
 
 Estes comportamentos estão no código hoje. A documentação descreve cada um. A lógica ainda não foi alterada.
 
-### 1. O mesmo nome segue uma regra diferente em cada opção
 
-O cadastro permite dois alunos com o mesmo nome. Em `sources/classes/sistema.py`:
-
-- `buscar_aluno` mostra só o primeiro.
-- `atualizar_cr` segue o `for` até o fim e troca o CR de todos os alunos com aquele nome.
-- `excluir_aluno` apaga o aluno dentro do `for`. O item seguinte é pulado, então dois nomes iguais em sequência deixam o segundo na lista.
-
-Caminho para corrigir, mantendo o menu por nome: recusar nome repetido no cadastro e parar o `for` ao encontrar o aluno. Para permitir homônimos, busca, atualização e exclusão precisam pedir o id.
-
-### 2. Lista vazia prende buscar, atualizar e excluir
+### 1. Lista vazia prende buscar, atualizar e excluir
 
 Em `sources/main.py`, o `while` dessas três opções só termina quando o nome existe. Depois de apagar os três alunos de exemplo, nenhum nome existe. `Ctrl+C` fecha o programa em vez de voltar ao menu.
 
 Caminho para corrigir: se `sistema.alunos` estiver vazio, avisar e voltar ao menu.
 
-### 3. Há dois objetos Sistema, e a lista é da classe
+### 2. Há dois objetos Sistema, e a lista é da classe
 
 `sources/main.py` cria um `Sistema()` para as operações. `sources/interface/menu.py` cria outro para a tabela. A listagem vê o cadastro porque `alunos` está no corpo da classe. Os objetos são diferentes e a lista é a mesma.
 

@@ -44,10 +44,9 @@ def main():
         except KeyboardInterrupt:
             # Ctrl+C encerra o programa. O break sai deste while.
             escolha = None
-            break
         # Não roda no Ctrl+C: o break acima já saiu do while.
-        if escolha is None:
-            break
+            if escolha is None:
+                break
 
         # Opção 1 — cadastrar um aluno.
         if escolha == 1:
@@ -75,9 +74,8 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
             try:
                 nome = console.input('[purple]Digite o nome do aluno[/]: ')
@@ -89,9 +87,8 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
             try:
                 nascimento = int(console.input('[purple]Digite o ano de nascimento do aluno[/]: '))
@@ -109,9 +106,8 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
             try:
                 curso = console.input('[purple]Digite o curso do aluno[/]: ')
@@ -123,9 +119,8 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
             try:
                 cr = float(console.input('[purple]Digite o CR do aluno[/]: ').replace(',', '.'))
@@ -145,9 +140,8 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
         # Opção 2 — mostrar a tabela. Ela usa o Sistema() de menu.py.
         if escolha == 2:
@@ -170,13 +164,33 @@ def main():
                     tracos()
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
                 tracos()
+            
+            except KeyboardInterrupt:
+                escolha = None
+                if escolha is None:
+                    break
+            
+            try:
+                while True:
+                    aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                    #Visualiza se existe alguém com esse ID e esse nome também.
+                    if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
+                           for aluno in sistema.alunos):
+                        break
+                    console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
+                tracos()
                 sistema.buscar_aluno(nome)
+                
+            except ValueError:
+                tracos()
+                console.print('[red]Coloque um valor possível[/].')
+                tracos()
+                continue
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
         # Opção 4 — trocar o CR de quem tiver o nome informado.
         if escolha == 4:
@@ -194,9 +208,28 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
+            
+            try:
+                while True:
+                    aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                    if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
+                           for aluno in sistema.alunos):
+                        break
+                    console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
+                tracos()
+                
+            except ValueError:
+                tracos()
+                console.print('[red]Coloque um valor possível[/].')
+                tracos()
+                continue
+
+            except KeyboardInterrupt:
+                escolha = None
+                if escolha is None:
+                    break
 
             try:
                 cr_novo = float(console.input('[purple]Digite o novo CR[/]: ').replace(',', '.'))
@@ -213,9 +246,8 @@ def main():
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
 
         # Opção 5 — apagar o aluno com o nome informado.
         if escolha == 5:
@@ -230,18 +262,37 @@ def main():
                     tracos()
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
                 tracos()
-                sistema.excluir_aluno(nome)
 
             except KeyboardInterrupt:
                 escolha = None
-                break
-            if escolha is None:
-                break
+                if escolha is None:
+                    break
+            
+            try:
+                while True:
+                    aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                    if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
+                           for aluno in sistema.alunos):
+                        break
+                    console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
+                sistema.excluir_aluno(nome)
+                tracos()
+                
+            except ValueError:
+                tracos()
+                console.print('[red]Coloque um valor possível[/].')
+                tracos()
+                continue
+
+            except KeyboardInterrupt:
+                escolha = None
+                if escolha is None:
+                    break
 
         # Opção 6 — sair. A despedida fica depois do while.
         if escolha == 6:
             break
-
+    
     espaco()
     console.print('[purple]\nMuito obrigado pelo teste[/]!')
     tracos()
