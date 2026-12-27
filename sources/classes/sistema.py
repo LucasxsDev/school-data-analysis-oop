@@ -17,14 +17,14 @@ class Sistema:
         Aluno(3, 'Carla Mendes', 2004, 'Análise de Sistemas', 9.1),
              ]
 
-    def adicionar_alunos(self, id, nome, nascimento, curso, cr):
+    def adicionar_aluno(self, aluno_id, nome, nascimento, curso, cr):
         """Adiciona um aluno ao final da lista.
 
         Recebe o id, o nome, o ano de nascimento, o curso e o CR.
         Não devolve nada. Não confere id repetido nem faixa de CR:
         essa conferência fica no menu.
         """
-        self.alunos.append(Aluno(id, nome, nascimento, curso, cr))
+        self.alunos.append(Aluno(aluno_id, nome, nascimento, curso, cr))
 
     def excluir_aluno(self, nome):
         """Remove alunos cujo nome coincide com o texto informado.
@@ -57,4 +57,4 @@ class Sistema:
         """
         for aluno in self.alunos:
             if nome.lower().strip() == aluno.nome.lower().strip():
-                return Aluno.__getstate__(aluno)
+                return Aluno.mostrar_aluno(aluno)

@@ -55,5 +55,5 @@ def apresentar_listagem():
             nota = f'[yellow]{aluno.cr}[/]'
         else:
             nota = f'[green]{aluno.cr}[/]'
-        tabela.add_row(str(aluno.id), aluno.nome, str(aluno.nascimento), aluno.curso, nota)
+        tabela.add_row(str(aluno.aluno_id), aluno.nome, str(aluno.nascimento), aluno.curso, nota)
     console.print(tabela)

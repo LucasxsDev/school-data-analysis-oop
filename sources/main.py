@@ -46,23 +46,25 @@ def main():
             escolha = None
             break
         # Não roda no Ctrl+C: o break acima já saiu do while.
-        if escolha == None:
+        if escolha is None:
             break
 
         # Opção 1 — cadastrar um aluno.
         if escolha == 1:
             try:
-                id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
                 # Recusa um id que já está na lista.
-                # O while seguinte não repete esta consulta.
-                while id in [aluno.id for aluno in sistema.alunos]:
-                    console.print('[red]Esse ID já está sendo utilizado[/].')
-                    id = int(console.input('[purple]Digite o ID do aluno[/]: '))
-                # Recusa id menor que 0 ou maior que 1000.
-                # Para mudar a faixa, altere estas duas comparações.
-                while id < 0 or id > 1000:
-                    console.print('[red]Digite um número entre 0 e 1000[/].')
-                    id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                while True:
+                    while aluno_id in [aluno.aluno_id for aluno in sistema.alunos]:
+                        console.print('[red]Esse ID já está sendo utilizado[/].')
+                        aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                    # Recusa id menor que 0 ou maior que 1000.
+                    # Para mudar a faixa, altere estas duas comparações.
+                    while aluno_id < 0 or aluno_id > 1000:
+                        console.print('[red]Digite um número entre 0 e 1000[/].')
+                        aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                    if 0 < aluno_id < 1000 and aluno_id not in [aluno.aluno_id for aluno in sistema.alunos]:
+                        break
                 tracos()
 
             except ValueError:
@@ -74,14 +76,13 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
             try:
                 nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                # isnumeric() só recusa texto feito inteiramente de dígitos.
-                # Texto vazio ou só com espaços passa.
-                while nome.isnumeric():
+                #Enquanto o nome, sem espaços, não tiver somente letras não passa.
+                while not nome.replace(' ', '').isalpha():
                     console.print('[red]Digite um nome correto[/].')
                     nome = console.input('[purple]Digite nome do aluno[/]: ')
                 tracos()
@@ -89,7 +90,7 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
             try:
@@ -109,39 +110,32 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
             try:
                 curso = console.input('[purple]Digite o curso do aluno[/]: ')
-                # Mesma regra do nome: só bloqueia texto feito de dígitos.
-                while curso.isnumeric():
+                # Mesma regra do nome.
+                while not curso.replace(' ', '').isalpha():
                     console.print('[red]Digite o nome do curso corretamente[/].')
                     curso = console.input('[purple]Digite o curso do aluno[/]: ')
                 tracos()
 
-            except ValueError:
-                # console.input devolve texto, então este except não ocorre.
-                tracos()
-                console.print('[red]Coloque um valor possível[/].')
-                tracos()
-                continue
-
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
             try:
-                cr = float(console.input('[purple]Digite o CR do aluno[/]: '))
+                cr = float(console.input('[purple]Digite o CR do aluno[/]: ').replace(',', '.'))
                 # Aceita de 0 a 10. Um valor como 8,5 gera ValueError
                 # e abandona o id, o nome, o ano e o curso já digitados.
                 while cr < 0 or cr > 10:
                     console.print('[red]Digite um valor entre 0 e 10[/].')
-                    cr = float(console.input('[purple]Digite o CR do aluno[/]: '))
+                    cr = float(console.input('[purple]Digite o CR do aluno[/]: ').replace(',', '.'))
                 tracos()
-                sistema.adicionar_alunos(id, nome, nascimento, curso, cr)
+                sistema.adicionar_aluno(aluno_id, nome, nascimento, curso, cr)
 
             except ValueError:
                 tracos()
@@ -152,7 +146,7 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
         # Opção 2 — mostrar a tabela. Ela usa o Sistema() de menu.py.
@@ -165,14 +159,14 @@ def main():
         if escolha == 3:
             try:
                 nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                while nome.isnumeric():
+                while not nome.replace(' ', '').isalpha():
                     console.print('[red]Digite um nome correto[/].')
                     nome = console.input('[purple]Digite nome do aluno[/]: ')
                 # Ignora maiúsculas e espaços nas pontas.
                 # Com a lista vazia, este while não tem saída além do Ctrl+C.
                 while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
                     tracos()
-                    console.print(f'[red]Nome não encontrado[/].')
+                    console.print('[red]Nome não encontrado[/].')
                     tracos()
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
                 tracos()
@@ -181,19 +175,19 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
         # Opção 4 — trocar o CR de quem tiver o nome informado.
         if escolha == 4:
             try:
                 nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                while nome.isnumeric():
+                while not nome.replace(' ', '').isalpha():
                     console.print('[red]Digite um nome correto[/].')
                     nome = console.input('[purple]Digite nome do aluno[/]: ')
                 while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
                     tracos()
-                    console.print(f'[red]Nome não encontrado[/].')
+                    console.print('[red]Nome não encontrado[/].')
                     tracos()
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
                 tracos()
@@ -201,14 +195,14 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
             try:
-                cr_novo = float(console.input('[purple]Digite o novo CR[/]: '))
+                cr_novo = float(console.input('[purple]Digite o novo CR[/]: ').replace(',', '.'))
                 while cr_novo < 0 or cr_novo > 10:
                     console.print('[red]Digite um valor entre 0 e 10[/].')
-                    cr_novo = float(console.input('[purple]Digite o novo CR[/]: '))
+                    cr_novo = float(console.input('[purple]Digite o novo CR[/]: ').replace(',', '.'))
                 sistema.atualizar_cr(nome, cr_novo)
 
             except ValueError:
@@ -220,19 +214,19 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
         # Opção 5 — apagar o aluno com o nome informado.
         if escolha == 5:
             try:
                 nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                while nome.isnumeric():
+                while not nome.replace(' ', '').isalpha():
                     console.print('[red]Digite um nome correto[/].')
                     nome = console.input('[purple]Digite nome do aluno[/]: ')
                 while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
                     tracos()
-                    console.print(f'[red]Nome não encontrado[/].')
+                    console.print('[red]Nome não encontrado[/].')
                     tracos()
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
                 tracos()
@@ -241,7 +235,7 @@ def main():
             except KeyboardInterrupt:
                 escolha = None
                 break
-            if escolha == None:
+            if escolha is None:
                 break
 
         # Opção 6 — sair. A despedida fica depois do while.

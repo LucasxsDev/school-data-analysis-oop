@@ -139,15 +139,7 @@ class Sistema:
 
 Estes comportamentos estão no código hoje. A documentação descreve cada um. A lógica ainda não foi alterada.
 
-### 1. Um id já usado pode passar na segunda pergunta
-
-Em `sources/main.py`, o cadastro faz duas perguntas separadas. A primeira recusa um id que já existe. A segunda recusa um id fora de 0 a 1000. Quando alguém erra a faixa e digita de novo, a segunda pergunta não consulta a lista.
-
-Exemplo, com a Ana já usando o id 1: digitar `1`, depois `2000`, depois `1` de novo. O último `1` está na faixa, então o cadastro aceita outro aluno com o id da Ana.
-
-Caminho para corrigir: um único `while` em que cada número esteja entre 0 e 1000 e ainda não exista na lista.
-
-### 2. O mesmo nome segue uma regra diferente em cada opção
+### 1. O mesmo nome segue uma regra diferente em cada opção
 
 O cadastro permite dois alunos com o mesmo nome. Em `sources/classes/sistema.py`:
 
@@ -157,29 +149,17 @@ O cadastro permite dois alunos com o mesmo nome. Em `sources/classes/sistema.py`
 
 Caminho para corrigir, mantendo o menu por nome: recusar nome repetido no cadastro e parar o `for` ao encontrar o aluno. Para permitir homônimos, busca, atualização e exclusão precisam pedir o id.
 
-### 3. Lista vazia prende buscar, atualizar e excluir
+### 2. Lista vazia prende buscar, atualizar e excluir
 
 Em `sources/main.py`, o `while` dessas três opções só termina quando o nome existe. Depois de apagar os três alunos de exemplo, nenhum nome existe. `Ctrl+C` fecha o programa em vez de voltar ao menu.
 
 Caminho para corrigir: se `sistema.alunos` estiver vazio, avisar e voltar ao menu.
 
-### 4. Há dois objetos Sistema, e a lista é da classe
+### 3. Há dois objetos Sistema, e a lista é da classe
 
 `sources/main.py` cria um `Sistema()` para as operações. `sources/interface/menu.py` cria outro para a tabela. A listagem vê o cadastro porque `alunos` está no corpo da classe. Os objetos são diferentes e a lista é a mesma.
 
 Caminho para corrigir: criar a lista dentro de `__init__` e usar um único objeto `Sistema`, criado em `main.py` e entregue às funções do menu.
-
-### 5. `__getstate__` imprime o aluno
-
-Em `sources/classes/aluno.py`, `__getstate__` imprime os dados e devolve `None`. Esse nome é reservado pelo `pickle`, que serve para salvar objetos e espera receber um estado. `buscar_aluno` chama esse método pela impressão. A classe que guarda os dados também desenha a tela.
-
-Caminho para corrigir: um método `mostrar` em `Aluno`, chamado por `buscar_aluno`.
-
-### 6. Nome e curso vazios passam
-
-Em `sources/main.py`, `isnumeric()` só reconhece texto feito inteiramente de dígitos. `""` e `"   "` passam. Na busca, os espaços das pontas saem, e os dois textos viram o mesmo nome vazio.
-
-Caminho para corrigir: depois de `strip()`, recusar o texto vazio e continuar recusando texto feito só de números.
 
 ## Próximos passos
 
