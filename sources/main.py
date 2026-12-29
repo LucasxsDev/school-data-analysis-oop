@@ -2,17 +2,11 @@
 
 from interface import apresentar_listagem, apresentar_sistema
 from classes import Sistema
-from utils import tracos, espaco
-from rich.console import Console
+from utils import tracos, espaco, console
 from datetime import date
 
 # Atende cadastro, busca, atualização e exclusão.
-# menu.py cria outro Sistema(). Os dois veem a mesma lista porque
-# alunos é um atributo da classe, em classes/sistema.py.
 sistema = Sistema()
-# Console do rich, para colorir perguntas e avisos.
-console = Console()
-
 
 def main():
     """Repete o menu até a opção 6 ou até o usuário pressionar Ctrl+C.
@@ -79,7 +73,7 @@ def main():
 
             try:
                 nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                #Enquanto o nome, sem espaços, não tiver somente letras não passa.
+                # Enquanto o nome, sem espaços, não tiver somente letras não passa.
                 while not nome.replace(' ', '').isalpha():
                     console.print('[red]Digite um nome correto[/].')
                     nome = console.input('[purple]Digite nome do aluno[/]: ')
@@ -145,158 +139,174 @@ def main():
 
         # Opção 2 — mostrar a tabela. Ela usa o Sistema() de menu.py.
         if escolha == 2:
-            espaco()
-            apresentar_listagem()
-            espaco()
+            # Testa se possuem alunos cadastrados.
+            if sistema.alunos == []:
+                console.print('[red]Não há alunos cadastrados[/].')
+                tracos()
+            else:
+                espaco()
+                apresentar_listagem(sistema)
+                espaco()
+                
 
         # Opção 3 — buscar pelo nome e mostrar os dados.
         if escolha == 3:
-            try:
-                nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                while not nome.replace(' ', '').isalpha():
-                    console.print('[red]Digite um nome correto[/].')
-                    nome = console.input('[purple]Digite nome do aluno[/]: ')
-                # Ignora maiúsculas e espaços nas pontas.
-                # Com a lista vazia, este while não tem saída além do Ctrl+C.
-                while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
-                    tracos()
-                    console.print('[red]Nome não encontrado[/].')
-                    tracos()
+            if sistema.alunos == []:
+                console.print('[red]Não há alunos cadastrados[/].')
+                tracos()
+            else:
+                try:
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                tracos()
-            
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
-            
-            try:
-                while True:
-                    aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
-                    #Visualiza se existe alguém com esse ID e esse nome também.
-                    if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
-                           for aluno in sistema.alunos):
-                        break
-                    console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
-                tracos()
-                sistema.buscar_aluno(nome)
+                    while not nome.replace(' ', '').isalpha():
+                        console.print('[red]Digite um nome correto[/].')
+                        nome = console.input('[purple]Digite nome do aluno[/]: ')
+                    # Ignora maiúsculas e espaços nas pontas.
+                    # Com a lista vazia, este while não tem saída além do Ctrl+C.
+                    while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
+                        tracos()
+                        console.print('[red]Nome não encontrado[/].')
+                        tracos()
+                        nome = console.input('[purple]Digite o nome do aluno[/]: ')
+                    tracos()
                 
-            except ValueError:
-                tracos()
-                console.print('[red]Coloque um valor possível[/].')
-                tracos()
-                continue
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
+                        break
+                
+                try:
+                    while True:
+                        aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                        #V isualiza se existe alguém com esse ID e esse nome também.
+                        if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
+                            for aluno in sistema.alunos):
+                            break
+                        console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
+                    tracos()
+                    sistema.buscar_aluno(nome)
+                    
+                except ValueError:
+                    tracos()
+                    console.print('[red]Coloque um valor possível[/].')
+                    tracos()
+                    continue
 
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
+                        break
 
         # Opção 4 — trocar o CR de quem tiver o nome informado.
         if escolha == 4:
-            try:
-                nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                while not nome.replace(' ', '').isalpha():
-                    console.print('[red]Digite um nome correto[/].')
-                    nome = console.input('[purple]Digite nome do aluno[/]: ')
-                while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
-                    tracos()
-                    console.print('[red]Nome não encontrado[/].')
-                    tracos()
+            if sistema.alunos == []:
+                console.print('[red]Não há alunos cadastrados[/].')
+                tracos()
+            else:
+                try:
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                tracos()
+                    while not nome.replace(' ', '').isalpha():
+                        console.print('[red]Digite um nome correto[/].')
+                        nome = console.input('[purple]Digite nome do aluno[/]: ')
+                    while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
+                        tracos()
+                        console.print('[red]Nome não encontrado[/].')
+                        tracos()
+                        nome = console.input('[purple]Digite o nome do aluno[/]: ')
+                    tracos()
 
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
-            
-            try:
-                while True:
-                    aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
-                    if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
-                           for aluno in sistema.alunos):
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
                         break
-                    console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
-                tracos()
                 
-            except ValueError:
-                tracos()
-                console.print('[red]Coloque um valor possível[/].')
-                tracos()
-                continue
+                try:
+                    while True:
+                        aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                        if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
+                            for aluno in sistema.alunos):
+                            break
+                        console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
+                    tracos()
+                    
+                except ValueError:
+                    tracos()
+                    console.print('[red]Coloque um valor possível[/].')
+                    tracos()
+                    continue
 
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
+                        break
 
-            try:
-                cr_novo = float(console.input('[purple]Digite o novo CR[/]: ').replace(',', '.'))
-                while cr_novo < 0 or cr_novo > 10:
-                    console.print('[red]Digite um valor entre 0 e 10[/].')
+                try:
                     cr_novo = float(console.input('[purple]Digite o novo CR[/]: ').replace(',', '.'))
-                sistema.atualizar_cr(nome, cr_novo)
+                    while cr_novo < 0 or cr_novo > 10:
+                        console.print('[red]Digite um valor entre 0 e 10[/].')
+                        cr_novo = float(console.input('[purple]Digite o novo CR[/]: ').replace(',', '.'))
+                    sistema.atualizar_cr(nome, cr_novo)
 
-            except ValueError:
-                tracos()
-                console.print('[red]Coloque um valor possível[/].')
-                tracos()
-                continue
+                except ValueError:
+                    tracos()
+                    console.print('[red]Coloque um valor possível[/].')
+                    tracos()
+                    continue
 
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
+                        break
 
         # Opção 5 — apagar o aluno com o nome informado.
         if escolha == 5:
-            try:
-                nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                while not nome.replace(' ', '').isalpha():
-                    console.print('[red]Digite um nome correto[/].')
-                    nome = console.input('[purple]Digite nome do aluno[/]: ')
-                while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
-                    tracos()
-                    console.print('[red]Nome não encontrado[/].')
-                    tracos()
+            if sistema.alunos == []:
+                console.print('[red]Não há alunos cadastrados[/].')
+                tracos()
+            else:
+                try:
                     nome = console.input('[purple]Digite o nome do aluno[/]: ')
-                tracos()
+                    while not nome.replace(' ', '').isalpha():
+                        console.print('[red]Digite um nome correto[/].')
+                        nome = console.input('[purple]Digite nome do aluno[/]: ')
+                    while nome.lower().strip() not in [aluno.nome.lower().strip() for aluno in sistema.alunos]:
+                        tracos()
+                        console.print('[red]Nome não encontrado[/].')
+                        tracos()
+                        nome = console.input('[purple]Digite o nome do aluno[/]: ')
+                    tracos()
 
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
-            
-            try:
-                while True:
-                    aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
-                    if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
-                           for aluno in sistema.alunos):
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
                         break
-                    console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
-                sistema.excluir_aluno(nome)
-                tracos()
                 
-            except ValueError:
-                tracos()
-                console.print('[red]Coloque um valor possível[/].')
-                tracos()
-                continue
+                try:
+                    while True:
+                        aluno_id = int(console.input('[purple]Digite o ID do aluno[/]: '))
+                        if any(aluno.aluno_id == aluno_id and aluno.nome.lower().strip() == nome.lower().strip()
+                            for aluno in sistema.alunos):
+                            break
+                        console.print('[red]ID não encontrado ou não pertence a esse aluno[/].')
+                    sistema.excluir_aluno(nome)
+                    tracos()
+                    
+                except ValueError:
+                    tracos()
+                    console.print('[red]Coloque um valor possível[/].')
+                    tracos()
+                    continue
 
-            except KeyboardInterrupt:
-                escolha = None
-                if escolha is None:
-                    break
+                except KeyboardInterrupt:
+                    escolha = None
+                    if escolha is None:
+                        break
 
         # Opção 6 — sair. A despedida fica depois do while.
         if escolha == 6:
             break
-    
-    espaco()
+        
     console.print('[purple]\nMuito obrigado pelo teste[/]!')
     tracos()
-
 
 if __name__ == '__main__':
     main()

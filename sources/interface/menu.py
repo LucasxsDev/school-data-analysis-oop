@@ -1,15 +1,8 @@
 """Painel do menu e tabela de alunos."""
 
-from classes import Sistema
-from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-
-# Segundo objeto Sistema. A lista é a mesma de main.py
-# porque alunos foi definido na classe, não em cada objeto.
-sistema = Sistema()
-console = Console()
-
+from utils import console
 
 def apresentar_sistema():
     """Imprime o painel do menu com as opções de 1 a 6.
@@ -30,7 +23,7 @@ def apresentar_sistema():
     console.print(painel)
 
 
-def apresentar_listagem():
+def apresentar_listagem(sistema):
     """Imprime a tabela dos alunos cadastrados.
 
     O CR aparece em vermelho abaixo de 5, em amarelo de 5 até menos

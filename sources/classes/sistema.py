@@ -2,7 +2,6 @@
 
 from classes import Aluno
 
-
 class Sistema:
     """Controla os alunos enquanto o programa está aberto.
 
@@ -10,13 +9,8 @@ class Sistema:
     compartilham essa mesma lista. Ela já começa com três alunos
     de exemplo.
     """
-
-    alunos = [
-        Aluno(1, 'Ana Souza', 2003, 'Engenharia de Software', 4.6),
-        Aluno(2, 'Eduardo', 2001, 'Ciência da Computação', 6.4),
-        Aluno(3, 'Carla Mendes', 2004, 'Análise de Sistemas', 9.1),
-             ]
-
+    alunos = []
+    
     def adicionar_aluno(self, aluno_id, nome, nascimento, curso, cr):
         """Adiciona um aluno ao final da lista.
 

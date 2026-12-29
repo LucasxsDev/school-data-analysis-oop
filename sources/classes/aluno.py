@@ -1,11 +1,6 @@
 """Dados de um aluno e a impressão desses dados no terminal."""
 
-from rich.console import Console
-
-# Usado por __getstate__ para imprimir o aluno com cor.
-console = Console()
-
-
+from utils import console
 class Aluno:
     """Representa um aluno com id, nome, ano de nascimento, curso e CR."""
 

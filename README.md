@@ -23,14 +23,6 @@ Regras que o programa aplica na digitação:
 - O CR precisa ser um número de 0 a 10.
 - Na busca, na atualização e na exclusão, o nome precisa existir. A comparação ignora maiúsculas, minúsculas e espaços nas pontas.
 
-Ao abrir, a lista já contém:
-
-| ID | Nome          | Nascimento | Curso                    | CR  |
-|----|---------------|------------|--------------------------|-----|
-| 1  | Ana Souza     | 2003       | Engenharia de Software   | 4.6 |
-| 2  | Eduardo       | 2001       | Ciência da Computação    | 6.4 |
-| 3  | Carla Mendes  | 2004       | Análise de Sistemas      | 9.1 |
-
 ## Tecnologias
 
 - Python 3
@@ -123,38 +115,9 @@ O menu em `main.py` lê o teclado e chama esse método. A classe fica responsáv
 
 `alunos` foi definido direto no corpo de `Sistema`, fora de um `__init__`. Por isso a lista pertence à classe, e não a um objeto só. O trecho está em `sources/classes/sistema.py`:
 
-```python
-class Sistema:
-    alunos = [
-        Aluno(1, 'Ana Souza', 2003, 'Engenharia de Software', 4.6),
-        Aluno(2, 'Eduardo', 2001, 'Ciência da Computação', 6.4),
-        Aluno(3, 'Carla Mendes', 2004, 'Análise de Sistemas', 9.1),
-    ]
-```
-
-`main.py` e `interface/menu.py` fazem cada um `Sistema()`. São dois objetos, e os dois usam essa mesma lista. É assim que a opção de listar enxerga um aluno cadastrado na opção 1.
-
-## Pontos para corrigir
-
-Estes comportamentos estão no código hoje. A documentação descreve cada um. A lógica ainda não foi alterada.
-
-
-### 1. Lista vazia prende buscar, atualizar e excluir
-
-Em `sources/main.py`, o `while` dessas três opções só termina quando o nome existe. Depois de apagar os três alunos de exemplo, nenhum nome existe. `Ctrl+C` fecha o programa em vez de voltar ao menu.
-
-Caminho para corrigir: se `sistema.alunos` estiver vazio, avisar e voltar ao menu.
-
-### 2. Há dois objetos Sistema, e a lista é da classe
-
-`sources/main.py` cria um `Sistema()` para as operações. `sources/interface/menu.py` cria outro para a tabela. A listagem vê o cadastro porque `alunos` está no corpo da classe. Os objetos são diferentes e a lista é a mesma.
-
-Caminho para corrigir: criar a lista dentro de `__init__` e usar um único objeto `Sistema`, criado em `main.py` e entregue às funções do menu.
-
-## Próximos passos
+## Possíveis features
 
 - Salvar e carregar os alunos em arquivo.
 - Separar os alunos em turmas.
 - Guardar notas além do CR único.
 - Calcular médias e outras estatísticas.
-- Registrar a biblioteca `rich` em um `requirements.txt`.
